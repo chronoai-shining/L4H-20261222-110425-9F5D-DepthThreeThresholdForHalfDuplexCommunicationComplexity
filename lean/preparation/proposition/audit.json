@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Depth zero leaves both histories empty and forces a constant output. A constant function indeed has zero depth in both models. A depth of exactly three is included. The separation at four in the first theorem lies outside the premise.",
+      "clause": "source-claim",
+      "conclusion": "The premise bounds the minimum adversarial depth by three inclusively. The conclusion asks for equality of the two minima for that same function, so a one-sided approximation or an asymptotic comparison would be insufficient.",
+      "definitions": "The two action functions use only the private input and the respective event list. A simultaneous send appends only the local send event. Two receives accept independent bits. Both output maps use only the final event lists. The classical tree has one designated speaker per internal node and constant leaves.",
+      "dependencies": "Page five specifies the four event labels. The padding argument in the proof of the first lemma of the cited two page preprint replaces a pair of early terminal leaves by simultaneous fixed sends with their old output. Simultaneous termination ensures that this preserves the worst case depth.",
+      "hypotheses": "Every input pair and every sequence of bit pairs is tested. An adaptive adversary produces such a sequence along each play, and every fixed sequence is permitted. Defining arbitrary actions at unreachable histories has no effect.",
+      "nonvacuity": "Both minima are taken over inhabited subsets of the natural numbers. Sending fixed length indices for both finite inputs suffices in either model, after which each leaf determines both inputs. A nonconstant bit sent by one player gives a positive depth example.",
+      "quantifiers": "The selected question ranges over every finite nonempty pair of input sets and every finite nonempty output set. The curried function has a value on every pair, so the quantifier retains total functions with more than two outputs.",
+      "scope_and_credit": "Page twelve singles out the second question on the depth threshold. The registered item preserves the attribution and the full output alphabet. The ratio and randomized questions are distinct sibling items outside the assigned node.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bc2c9f5eabc53888743f4ce242e061136365026380e8893341949f1bdb656b87",
+  "repository": "lean4human/L4H-20261222-110425-9F5D-DepthThreeThresholdForHalfDuplexCommunicationComplexity",
+  "reviewer_operation": "site-review-p2oRl_3XY2zSi7eJiGCem85qu9IMCYKY-DZGKcne-TA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two action functions use only the private input and the respective event list. A simultaneous send appends only the local send event. Two receives accept independent bits. Both output maps use only the final event lists. The classical tree has one designated speaker per internal node and constant leaves. Every input pair and every sequence of bit pairs is tested. An adaptive adversary produces such a sequence along each play, and every fixed sequence is permitted. Defining arbitrary actions at unreachable histories has no effect. The premise bounds the minimum adversarial depth by three inclusively. The conclusion asks for equality of the two minima for that same function, so a one-sided approximation or an asymptotic comparison would be insufficient. Page five specifies the four event labels. The padding argument in the proof of the first lemma of the cited two page preprint replaces a pair of early terminal leaves by simultaneous fixed sends with their old output. Simultaneous termination ensures that this preserves the worst case depth.",
+  "source_digest": "76a39ccf407b50aecf17899258281b819e4ee56e5205ab6b9534036d107c67f5",
+  "target_id": "proposition"
+}
