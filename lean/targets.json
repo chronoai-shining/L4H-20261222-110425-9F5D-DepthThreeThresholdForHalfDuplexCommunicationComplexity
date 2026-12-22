@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-110425-9F5D-DepthThreeThresholdForHalfDuplexCommunicationComplexity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7404371773472f284e2e8b729900269bfa26e1add601fd8e5ec5832d24ca4c51",
+      "source": {
+        "revision": "95611948066974fdba84f670b0393156f7653e81",
+        "path": "README.md",
+        "sha256": "76a39ccf407b50aecf17899258281b819e4ee56e5205ab6b9534036d107c67f5",
+        "authors": [
+          "Timur Kuptsov"
+        ],
+        "locator": "Page 12, Section 5, Open problems, item 2, depth-three threshold",
+        "prior_credit": "Kenneth Hoover, Russell Impagliazzo, Ivan Mihajlin and Alexander Smal introduced half-duplex communication complexity at ISAAC 2018 and showed that against the malicious adversary it is at least half the classical complexity and at most the classical complexity. The edition cites the 2022 thesis of Alexander Smal for the conjecture that the two are equal on all total functions. Nikolay Vereshchagin and Mikhail Dektiarev refuted that conjecture in 2025 with a total function of thirteen values on a 29 by 15 domain whose half-duplex complexity is at most five and whose classical complexity is six. Theorem 1.1 of the edition gives a Boolean predicate on a 16 by 14 domain with half-duplex complexity four and classical complexity five, which leaves complexity at most three as the open range."
+      },
+      "reading": {
+        "en": {
+          "statement": "For all finite nonempty sets $X$, $Y$, $Z$ and every total function $f\\colon X\\times Y\\to Z$ with $C_a^{\\mathrm{hd}}(f)\\le 3$, the classical deterministic communication complexity of $f$ equals its adversarial half-duplex communication complexity: $\\mathrm{CC}(f)=C_a^{\\mathrm{hd}}(f)$.",
+          "title": "Depth-three threshold for the equality of classical and adversarial half-duplex communication complexity",
+          "value": "A proof would show that the depth-four separation of Theorem 1.1 is the shallowest possible, so that half-duplex rounds against the malicious adversary save nothing for functions of half-duplex complexity at most three. A counterexample would be a total function whose half-duplex complexity is at most three and strictly below its classical complexity."
+        },
+        "zh": {
+          "statement": "对任意有限非空集合 $X$、$Y$、$Z$ 以及任意满足 $C_a^{\\mathrm{hd}}(f)\\le 3$ 的全函数 $f\\colon X\\times Y\\to Z$，$f$ 的经典确定性通信复杂度等于其对抗半双工通信复杂度，即 $\\mathrm{CC}(f)=C_a^{\\mathrm{hd}}(f)$。",
+          "title": "经典通信复杂度与对抗半双工通信复杂度相等的深度三阈值",
+          "value": "证明将表明定理 1.1 中深度四的分离已是最浅的可能，即对半双工复杂度至多为三的函数，面对恶意对手的半双工轮次不能节省任何通信。反例将是一个半双工复杂度至多为三且严格小于其经典复杂度的全函数。"
+        }
+      }
+    }
+  }
 }
