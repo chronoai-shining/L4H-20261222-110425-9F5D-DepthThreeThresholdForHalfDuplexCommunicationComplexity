@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7404371773472f284e2e8b729900269bfa26e1add601fd8e5ec5832d24ca4c51",
-      "source": {
-        "revision": "95611948066974fdba84f670b0393156f7653e81",
-        "path": "README.md",
-        "sha256": "76a39ccf407b50aecf17899258281b819e4ee56e5205ab6b9534036d107c67f5",
-        "authors": [
-          "Timur Kuptsov"
-        ],
-        "locator": "Page 12, Section 5, Open problems, item 2, depth-three threshold",
-        "prior_credit": "Kenneth Hoover, Russell Impagliazzo, Ivan Mihajlin and Alexander Smal introduced half-duplex communication complexity at ISAAC 2018 and showed that against the malicious adversary it is at least half the classical complexity and at most the classical complexity. The edition cites the 2022 thesis of Alexander Smal for the conjecture that the two are equal on all total functions. Nikolay Vereshchagin and Mikhail Dektiarev refuted that conjecture in 2025 with a total function of thirteen values on a 29 by 15 domain whose half-duplex complexity is at most five and whose classical complexity is six. Theorem 1.1 of the edition gives a Boolean predicate on a 16 by 14 domain with half-duplex complexity four and classical complexity five, which leaves complexity at most three as the open range."
-      },
       "reading": {
         "en": {
           "statement": "For all finite nonempty sets $X$, $Y$, $Z$ and every total function $f\\colon X\\times Y\\to Z$ with $C_a^{\\mathrm{hd}}(f)\\le 3$, the classical deterministic communication complexity of $f$ equals its adversarial half-duplex communication complexity: $\\mathrm{CC}(f)=C_a^{\\mathrm{hd}}(f)$.",
@@ -35,7 +23,43 @@
           "title": "经典通信复杂度与对抗半双工通信复杂度相等的深度三阈值",
           "value": "证明将表明定理 1.1 中深度四的分离已是最浅的可能，即对半双工复杂度至多为三的函数，面对恶意对手的半双工轮次不能节省任何通信。反例将是一个半双工复杂度至多为三且严格小于其经典复杂度的全函数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Half-duplex complexity zero is included and holds trivially, since both players then output one value on every input and a single leaf computes it. Functions of half-duplex complexity four or more are excluded; at four, Theorem 1.1 of the edition gives a separation.",
+        "correspondence": {
+          "conclusion": "The classical deterministic communication complexity of the function equals its adversarial half-duplex complexity.",
+          "correspondence": "Fixed round counts capture the tree model: a pair of trees of depth at most a given bound can be padded to a common depth with spent rounds, as in the proof of Lemma 1 of Dektiarev, arXiv 2612.04697, and a strategy pair over a fixed number of rounds is a pair of complete trees. Quantifying over all sequences of adversary pairs covers adaptive adversaries, since for fixed inputs the run is determined by the pairs delivered. Both complexities are least elements of nonempty sets, so the equation of the Lean file is the equation of the question for every function of half-duplex complexity at most three.",
+          "definitions": "The half-duplex model follows Definition 2.2 of the edition. In each round a player's action is a function of its input and of its earlier events, the edge labels for sending or receiving zero or one in its tree. The round rule gives normal, spent and silent rounds, with the adversary supplying an independent pair of bits in a silent round. A player's output is a function of its event list alone, the global leaf label. The half-duplex complexity is the least number of rounds of a protocol whose two outputs equal the function value for all inputs and all adversary sequences. The classical complexity is the least depth of a Yao protocol tree with outputs at the leaves.",
+          "hypotheses": "The input sets of Alice and Bob and the output set are finite and nonempty, and the adversarial half-duplex complexity of the function is at most three.",
+          "reviewer": "site-review-p2oRl_3XY2zSi7eJiGCem85qu9IMCYKY-DZGKcne-TA",
+          "scope": "All total functions on finite nonempty sets with adversarial half-duplex complexity zero, one, two or three.",
+          "source_statement": "Page 12, Section 5, Open problems, item 2, depth-three threshold: Does CC(f) = Cₐʰᵈ(f) hold for all total functions with Cₐʰᵈ(f) ≤ 3?"
+        },
+        "dependencies": "Mathlib with file-scope definitions of half-duplex actions and events, protocols given by strategies and leaf labels on event lists, the round rule with the malicious adversary, runs over a fixed number of rounds, half-duplex computation and complexity, classical protocol trees with their depth and evaluation, and classical complexity.",
+        "domains": "Inputs and outputs range over arbitrary finite nonempty types; both complexities are natural numbers given as infima of sets of round counts or depths.",
+        "evidence": {
+          "audit_sha256": "b3becb5c340ccf12b1bfeac4008d68c2935065ce357b17d938b3e40c2999fb3a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bc2c9f5eabc53888743f4ce242e061136365026380e8893341949f1bdb656b87"
+        },
+        "nonvacuity": "The hypothesis is satisfiable: the conjunction of two bits has adversarial half-duplex complexity at most two, by the protocol in which Alice sends her bit and Bob answers, as checked in Lean in this run. Both sets in the infima are nonempty for every function on finite nonempty sets, because Alice can send her whole input and Bob the value, and a classical tree runs as a half-duplex protocol.",
+        "preparer": "site-publication-95611948066974fdba84f670b0393156f7653e81",
+        "reviewer": "site-review-p2oRl_3XY2zSi7eJiGCem85qu9IMCYKY-DZGKcne-TA",
+        "source_sha256": "76a39ccf407b50aecf17899258281b819e4ee56e5205ab6b9534036d107c67f5",
+        "target_digest": "7404371773472f284e2e8b729900269bfa26e1add601fd8e5ec5832d24ca4c51"
+      },
+      "source": {
+        "authors": [
+          "Timur Kuptsov"
+        ],
+        "locator": "Page 12, Section 5, Open problems, item 2, depth-three threshold",
+        "path": "README.md",
+        "prior_credit": "Kenneth Hoover, Russell Impagliazzo, Ivan Mihajlin and Alexander Smal introduced half-duplex communication complexity at ISAAC 2018 and showed that against the malicious adversary it is at least half the classical complexity and at most the classical complexity. The edition cites the 2022 thesis of Alexander Smal for the conjecture that the two are equal on all total functions. Nikolay Vereshchagin and Mikhail Dektiarev refuted that conjecture in 2025 with a total function of thirteen values on a 29 by 15 domain whose half-duplex complexity is at most five and whose classical complexity is six. Theorem 1.1 of the edition gives a Boolean predicate on a 16 by 14 domain with half-duplex complexity four and classical complexity five, which leaves complexity at most three as the open range.",
+        "revision": "95611948066974fdba84f670b0393156f7653e81",
+        "sha256": "76a39ccf407b50aecf17899258281b819e4ee56e5205ab6b9534036d107c67f5"
+      },
+      "state": "ready",
+      "target_digest": "7404371773472f284e2e8b729900269bfa26e1add601fd8e5ec5832d24ca4c51"
     }
   }
 }
