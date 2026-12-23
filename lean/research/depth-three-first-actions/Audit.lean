@@ -1,0 +1,11 @@
+import ThreeRoundFirstActions
+#print axioms HalfDuplexReview.classical_translates_halfDuplex
+#print axioms HalfDuplexReview.halfDuplex_one_classical
+#print axioms HalfDuplexReview.classicalComplexity_eq_halfDuplex_of_le_one
+#print axioms HalfDuplexReview.classical_of_local_one_round
+#print axioms HalfDuplexReview.classical_two_when_both_can_receive
+#print axioms HalfDuplexReview.halfDuplex_two_classical
+#print axioms HalfDuplexReview.classicalComplexity_eq_halfDuplex_of_le_two
+#print axioms HalfDuplexReview.global_of_local
+#print axioms HalfDuplexReview.classical_three_of_first_views
+#print axioms HalfDuplexReview.full_first_actions_of_depth_three_gap
